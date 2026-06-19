@@ -1,0 +1,5 @@
+git init
+git add index.html
+git commit -m "Planning DNB 2026 — version accordéon mobile"
+git remote add origin https://github.com/[ton-pseudo]/dnb2026-planning.git
+git push -u origin main
