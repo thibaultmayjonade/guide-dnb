@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1C3557">
+<title>DNB 2026 — Planning chef de centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#F0EEE9;--surface:#FFFFFF;--surface2:#F8F7F4;
+  --text:#111827;--mid:#374151;--muted:#6B7280;
+  --border:#E5E7EB;--track-bg:#F1F5F9;
+  --navy:#1C3557;--gold:#B8860B;
+  --fr-bg:#EDE9FE;--fr-bg2:#DDD6FE;--fr-a:#5B21B6;--fr-t:#7C3AED;--fr-t2:#A78BFA;
+  --hg-bg:#FEF3C7;--hg-bg2:#FDE68A;--hg-a:#92400E;--hg-t:#D97706;
+  --sci-bg:#E0F2FE;--sci-bg2:#BAE6FD;--sci-a:#075985;--sci-t:#0284C7;
+  --math-bg:#DCFCE7;--math-bg2:#BBF7D0;--math-a:#14532D;--math-t:#16A34A;--math-t2:#4ADE80;
+  --lve-bg:#FCE7F3;--lve-bg2:#FBCFE8;--lve-a:#831843;--lve-t:#BE185D;
+  --pre-bg:#EFF6FF;--pre-a:#1E3A8A;
+  --post-bg:#F9FAFB;
+  --alert-bg:#FEF2F2;--alert-b:#FECACA;--alert-t:#7F1D1D;
+  --prep:#CBD5E1;--pause:#94A3B8;--trans:#F59E0B;
+  --r:12px;
+  --font:'Plus Jakarta Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Fira Code',monospace;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0F1117;--surface:#1A1D24;--surface2:#22252E;
+  --text:#F1F0ED;--mid:#C9C8C2;--muted:#878580;
+  --border:#2D3141;--track-bg:#1E2130;
+  --navy:#0D1B2E;--gold:#D4A017;
+  --fr-bg:#2E1065;--fr-bg2:#3B0764;--fr-a:#C4B5FD;--fr-t:#7C3AED;--fr-t2:#A78BFA;
+  --hg-bg:#451A03;--hg-bg2:#78350F;--hg-a:#FDE68A;--hg-t:#F59E0B;
+  --sci-bg:#0C3548;--sci-bg2:#0E4D65;--sci-a:#BAE6FD;--sci-t:#38BDF8;
+  --math-bg:#052E16;--math-bg2:#064E22;--math-a:#A7F3D0;--math-t:#22C55E;--math-t2:#86EFAC;
+  --lve-bg:#4A0D26;--lve-bg2:#6D1438;--lve-a:#FBCFE8;--lve-t:#EC4899;
+  --pre-bg:#0A1830;--pre-a:#93C5FD;
+  --post-bg:#1A1D24;
+  --alert-bg:#450A0A;--alert-b:#7F1D1D;--alert-t:#FECACA;
+  --prep:#334155;--pause:#475569;--trans:#92400E;
+}}
+@media print{@page{margin:12mm size:A4}
+body{background:#fff!important}
+.page-hdr,.contacts-section{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.acc-head,.tl-blk{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.acc-body{display:block!important;grid-template-rows:unset!important}
+.acc-inner{overflow:visible!important}}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:var(--font);color:var(--text);font-size:14px;line-height:1.5;padding:20px;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:940px;margin:0 auto}
+
+/* ── HEADER ── */
+.page-hdr{background:var(--navy);border-radius:var(--r);padding:28px 32px;margin-bottom:14px;position:relative;overflow:hidden}
+.page-hdr::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 50px,rgba(201,160,30,.025) 50px,rgba(201,160,30,.025) 100px);pointer-events:none}
+.hdr-eye{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.hdr-title{font-size:24px;font-weight:800;color:#fff;letter-spacing:-.02em;line-height:1.2}
+.hdr-sub{font-size:12px;color:rgba(255,255,255,.55);margin-top:5px}
+.hdr-tags{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
+.hdr-tag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:4px 10px;font-size:11px;color:rgba(255,255,255,.80);font-weight:500}
+
+/* ── CONTROL BAR ── */
+.ctrl-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.ctrl-meta{font-size:12px;color:var(--muted);font-weight:500}
+.ctrl-meta strong{color:var(--text);font-weight:700}
+.ctrl-btns{display:flex;gap:6px}
+.ctrl-btn{font-family:var(--font);font-size:12px;font-weight:600;color:var(--mid);background:var(--surface);border:1.5px solid var(--border);border-radius:7px;padding:6px 14px;cursor:pointer;transition:background .15s,border-color .15s;display:flex;align-items:center;gap:5px}
+.ctrl-btn:hover{background:var(--surface2);border-color:var(--muted)}
+.ctrl-btn:active{transform:scale(.98)}
+
+/* ── ACCORDION ── */
+.acc-item{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r);margin-bottom:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+
+.acc-head{padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;user-select:none;transition:filter .12s;-webkit-tap-highlight-color:transparent}
+.acc-head:active{filter:brightness(.97)}
+
+.dh-left{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.day-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.day-date{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1px}
+.day-subtitle{font-size:11.5px;font-weight:500;color:var(--muted);display:block;margin-top:1px}
+.acc-head h2{font-size:15px;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.acc-head-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.dur-badges{display:flex;gap:5px;flex-wrap:wrap}
+.dur-badge{font-size:11px;font-weight:600;padding:4px 9px;border-radius:6px;white-space:nowrap}
+
+.acc-chevron{color:var(--muted);transition:transform .28s cubic-bezier(.4,0,.2,1);flex-shrink:0}
+.acc-head.open .acc-chevron{transform:rotate(180deg)}
+
+/* accordion body animation via CSS grid trick */
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.4,0,.2,1)}
+.acc-body.open{grid-template-rows:1fr}
+.acc-inner{overflow:hidden}
+.acc-body-pad{padding:0 18px 16px}
+
+/* ── THEMES ── */
+.th-pre .acc-head{background:var(--pre-bg);border-bottom:1.5px solid transparent}
+.th-pre .acc-head.open{border-bottom-color:rgba(30,58,138,.15)}
+.th-pre .day-date,.th-pre .acc-head h2{color:var(--pre-a)}
+.th-pre .day-icon{background:var(--pre-a);color:var(--pre-bg)}
+.th-pre .acc-chevron{color:var(--pre-a);opacity:.7}
+
+.th-fr .acc-head{background:var(--fr-bg);border-bottom:1.5px solid transparent}
+.th-fr .acc-head.open{border-bottom-color:var(--fr-bg2)}
+.th-fr .day-date,.th-fr .acc-head h2{color:var(--fr-a)}
+.th-fr .day-icon{background:var(--fr-t);color:#fff}
+.th-fr .dur-badge{background:var(--fr-bg2);color:var(--fr-a)}
+.th-fr .acc-chevron{color:var(--fr-a);opacity:.7}
+.th-fr .t1{background:var(--fr-t)}.th-fr .t2{background:var(--fr-t2)}
+
+.th-hg .acc-head{background:var(--hg-bg);border-bottom:1.5px solid transparent}
+.th-hg .acc-head.open{border-bottom-color:var(--hg-bg2)}
+.th-hg .day-date,.th-hg .acc-head h2{color:var(--hg-a)}
+.th-hg .day-icon{background:var(--hg-t);color:#fff}
+.th-hg .dur-badge{background:var(--hg-bg2);color:var(--hg-a)}
+.th-hg .acc-chevron{color:var(--hg-a);opacity:.7}
+.th-hg .t1{background:var(--hg-t)}
+
+.th-sci .acc-head{background:var(--sci-bg);border-bottom:1.5px solid transparent}
+.th-sci .acc-head.open{border-bottom-color:var(--sci-bg2)}
+.th-sci .day-date,.th-sci .acc-head h2{color:var(--sci-a)}
+.th-sci .day-icon{background:var(--sci-t);color:#fff}
+.th-sci .dur-badge{background:var(--sci-bg2);color:var(--sci-a)}
+.th-sci .acc-chevron{color:var(--sci-a);opacity:.7}
+.th-sci .t1{background:var(--sci-t)}
+
+.th-math .acc-head{background:var(--math-bg);border-bottom:1.5px solid transparent}
+.th-math .acc-head.open{border-bottom-color:var(--math-bg2)}
+.th-math .day-date,.th-math .acc-head h2{color:var(--math-a)}
+.th-math .day-icon{background:var(--math-t);color:#fff}
+.th-math .dur-badge{background:var(--math-bg2);color:var(--math-a)}
+.th-math .acc-chevron{color:var(--math-a);opacity:.7}
+.th-math .t1{background:var(--math-t);color:#fff}.th-math .t2{background:var(--math-t2);color:#14532D}
+
+.th-lve .acc-head{background:var(--lve-bg);border-bottom:1.5px solid transparent}
+.th-lve .acc-head.open{border-bottom-color:var(--lve-bg2)}
+.th-lve .day-date,.th-lve .acc-head h2{color:var(--lve-a)}
+.th-lve .day-icon{background:var(--lve-t);color:#fff}
+.th-lve .dur-badge{background:var(--lve-bg2);color:var(--lve-a)}
+.th-lve .acc-chevron{color:var(--lve-a);opacity:.7}
+.th-lve .t1{background:var(--lve-t)}
+
+.th-post .acc-head{background:var(--post-bg);border-bottom:1.5px solid transparent}
+.th-post .acc-head.open{border-bottom-color:var(--border)}
+.th-post .day-date{color:var(--muted)}.th-post .acc-head h2{color:var(--text)}
+.th-post .day-icon{background:var(--navy);color:#fff}
+
+/* ── CHECKLIST ── */
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:7px 24px}
+.check-row{display:flex;gap:9px;align-items:flex-start}
+.check-dot{width:17px;height:17px;border-radius:50%;background:var(--pre-a);color:var(--pre-bg);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;margin-top:1px}
+.check-text{font-size:12px;color:var(--mid);line-height:1.4}
+.bdg{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;margin-right:4px;white-space:nowrap;background:rgba(30,58,138,.15);color:var(--pre-a)}
+
+/* ── TIMELINE ── */
+.tl-legend{display:flex;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+.leg-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.tl-wrap{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.tl-spacer{width:52px;flex-shrink:0}
+.tl-axis{flex:1;position:relative;height:16px}
+.tl-axis span{position:absolute;font-family:var(--mono);font-size:10px;color:var(--muted);transform:translateX(-50%);white-space:nowrap;top:0}
+.tl-row{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.tl-label{width:52px;font-size:10px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-align:right;flex-shrink:0}
+.tl-track{flex:1;position:relative;height:28px;background:var(--track-bg);border-radius:6px;overflow:hidden}
+.tl-blk{position:absolute;top:0;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:10px;font-weight:700;color:#fff;white-space:nowrap;text-overflow:ellipsis;padding:0 4px}
+.tl-blk.prep{background:var(--prep);color:var(--mid)}
+.tl-blk.pause{background:var(--pause)}
+.tl-blk.trans{background:var(--trans);padding:0}
+
+/* ── ACTIONS ── */
+.tl-section{margin-bottom:14px}
+.ag{display:grid;gap:7px}
+.ai{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
+.ai-time{font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:3px}
+.ai-title{font-size:12px;font-weight:700;color:var(--text);margin-bottom:5px}
+.ai ul{list-style:none}
+.ai li{font-size:11.5px;color:var(--mid);padding-left:12px;position:relative;margin-bottom:2px;line-height:1.4}
+.ai li::before{content:'–';position:absolute;left:0;color:var(--muted)}
+.ai li strong{font-weight:700}
+.ai.urgent{border-color:var(--alert-b);background:var(--alert-bg)}
+.ai.urgent .ai-time,.ai.urgent .ai-title,.ai.urgent li{color:var(--alert-t)}
+
+/* ── ALERT ── */
+.alert-box{margin-top:10px;background:var(--alert-bg);border:1.5px solid var(--alert-b);border-radius:8px;padding:10px 14px;display:flex;align-items:flex-start;gap:8px}
+.alert-icon{font-size:14px;flex-shrink:0;margin-top:1px}
+.alert-text{font-size:12px;color:var(--alert-t);line-height:1.5}
+.alert-text strong{font-weight:700}
+.new-tag{display:inline-flex;align-items:center;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;background:var(--math-t);color:#fff;margin-left:6px;vertical-align:middle}
+
+/* ── MILESTONES ── */
+.milestones{display:flex;flex-direction:column;position:relative}
+.milestones::before{content:'';position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:var(--border)}
+.milestone{display:flex;gap:14px;padding:8px 0;position:relative}
+.m-dot{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;z-index:1;border:3px solid var(--surface)}
+.milestone.urgent .m-dot{background:var(--alert-t)}
+.m-body{padding-top:6px}
+.m-when{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:2px}
+.m-title{font-size:13px;font-weight:700;color:var(--text)}
+.m-desc{font-size:12px;color:var(--mid);margin-top:3px;line-height:1.4}
+.d-pill{display:inline-block;font-size:10px;font-weight:700;color:var(--alert-t);background:var(--alert-bg);border:1px solid var(--alert-b);padding:2px 7px;border-radius:4px;margin-left:6px;white-space:nowrap}
+
+/* ── CONTACTS (toujours visible) ── */
+.contacts-section{background:var(--navy);border-radius:var(--r);padding:18px 22px;margin-bottom:6px}
+.contacts-section h2{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.contacts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:12px 14px}
+.cc-lbl{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+.cc-num{font-family:var(--mono);font-size:13px;font-weight:500;color:#fff;letter-spacing:.03em}
+.cc-desc{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px}
+.footnote{text-align:center;font-size:10px;color:var(--muted);margin-top:10px;letter-spacing:.04em}
+
+/* ── MOBILE ≤ 620px ── */
+@media(max-width:620px){
+  body{padding:10px}
+  .page-hdr{padding:16px 14px;border-radius:10px;margin-bottom:10px}
+  .hdr-title{font-size:19px}
+  .hdr-sub{font-size:11px}
+  .hdr-tags{gap:5px;margin-top:11px}
+  .hdr-tag{font-size:10px;padding:3px 8px}
+  .ctrl-bar{margin-bottom:10px}
+  .ctrl-meta{font-size:11px}
+  .ctrl-btn{font-size:11px;padding:5px 11px}
+  .acc-item{border-radius:10px;margin-bottom:8px}
+  .acc-head{padding:10px 12px}
+  .day-icon{width:30px;height:30px;font-size:15px;border-radius:7px}
+  .acc-head h2{font-size:14px}
+  .day-date{font-size:10px}
+  .day-subtitle{font-size:10.5px}
+  .dur-badge{font-size:10px;padding:3px 7px}
+  .acc-body-pad{padding:0 12px 14px}
+  /* timeline */
+  .tl-spacer{width:44px}
+  .tl-label{width:44px;font-size:9px}
+  .tl-axis span{font-size:9.5px}
+  .tl-axis .t-minor{display:none}
+  .tl-track{height:26px}
+  .tl-blk{font-size:9px}
+  .tl-legend{gap:8px}.leg{font-size:10px}.leg-dot{width:9px;height:9px}
+  /* actions */
+  .ag{grid-template-columns:1fr !important}
+  .ai{padding:9px 10px}
+  .ai-time{font-size:9.5px}.ai-title{font-size:11.5px}.ai li{font-size:11px}
+  /* milestones */
+  .milestone{gap:10px}
+  .m-dot{width:28px;height:28px;font-size:11px;border-width:2px}
+  .milestones::before{left:13px}
+  .m-when{font-size:10px}.m-title{font-size:12.5px}.m-desc{font-size:11px}
+  .d-pill{font-size:9px;padding:1px 5px;margin-left:4px}
+  /* contacts */
+  .contacts-section{padding:12px 14px;border-radius:10px}
+  .contacts-grid{grid-template-columns:1fr !important}
+  .cc-num{font-size:15px}
+  .checklist{grid-template-columns:1fr}
+  .check-text{font-size:11.5px}
+  .new-tag{font-size:9px;padding:2px 5px;margin-left:4px}
+  .footnote{font-size:9.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<div class="page-hdr">
+  <div class="hdr-eye">Académie de Lille · Rectorat · DEC</div>
+  <div class="hdr-title">DNB 2026 — Planning chef de centre</div>
+  <div class="hdr-sub">Épreuves du 26 juin au 30 juin · Note du 16/06/2026 · Annexes modifiées le 18/06/2026</div>
+  <div class="hdr-tags">
+    <span class="hdr-tag">Sujets GEODIS : 22–23 juin</span>
+    <span class="hdr-tag">⚡ Nouvelle épreuve maths 2026</span>
+    <span class="hdr-tag">Rectificatifs : messagerie + Gestcom</span>
+    <span class="hdr-tag">Copies → correction : 30 juin 17h</span>
+  </div>
+</div>
+
+<!-- ═══════════════ BARRE DE CONTRÔLE ═══════════════ -->
+<div class="ctrl-bar">
+  <div class="ctrl-meta"><strong id="open-count">0</strong> section ouverte</div>
+  <div class="ctrl-btns">
+    <button class="ctrl-btn" onclick="setAll(true)">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4.5l4.5 4.5L11 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Tout déplier
+    </button>
+    <button class="ctrl-btn" onclick="setAll(false)">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 8.5l4.5-4.5L11 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Tout refermer
+    </button>
+  </div>
+</div>
+
+<!-- SVG chevron réutilisable en template -->
+<template id="chev">
+  <svg class="acc-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <path d="M4.5 7l4.5 4.5L13.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</template>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 0. AVANT LES ÉPREUVES                 -->
+<!-- ═══════════════════════════════════════ -->
+<div class="acc-item th-pre" data-section="pre">
+  <div class="acc-head open" onclick="toggle(this)" role="button" aria-expanded="true">
+    <div class="dh-left">
+      <div class="day-icon">📋</div>
+      <div>
+        <div class="day-date">J-4 à J-1</div>
+        <h2>Avant les épreuves</h2>
+      </div>
+    </div>
+    <div class="acc-head-right">
+      <svg class="acc-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M4.5 7l4.5 4.5L13.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="acc-body open">
+    <div class="acc-inner">
+      <div class="acc-body-pad" style="padding-top:14px">
+        <div class="checklist">
+          <div class="check-row"><div class="check-dot">✓</div><div class="check-text"><span class="bdg">22–23 juin</span> Réceptionner sujets GEODIS · vérifier intégrité et stockage sécurisé</div></div>
+          <div class="check-row"><div class="check-dot">✓</div><div class="check-text"><span class="bdg">Cyclades</span> Affecter les candidats par salle et par épreuve</div></div>
+          <div class="check-row"><div class="check-dot">✓</div><div class="check-text"><span class="bdg">Séries</span> Pochons : <strong>vert</strong> = générale · <strong>violet</strong> = professionnelle · <strong>jaune</strong> = LVE indiv.</div></div>
+          <div class="check-row"><div class="check-dot">✓</div><div class="check-text"><span class="bdg">Cyclades</span> Consulter aménagements : TT, ordi, MH-665, MH627, MH628</div></div>
+          <div class="check-row"><div class="check-dot">✓</div><div class="check-text"><span class="bdg">Convoquer</span> Surveillants ≥ 30 min avant · surnuméraires · 1 enseignant de la discipline</div></div>
+          <div class="check-row"><div class="check-dot">✓</div><div class="check-text"><span class="bdg">Ordi</span> Déconnexion, absence de cours, nommer le fichier</div></div>
+          <div class="check-row"><div class="check-dot">✓</div><div class="check-text"><span class="bdg">Soutenance</span> Oraux de projet avant le 30 juin · saisir notes dans Cyclades</div></div>
+          <div class="check-row"><div class="check-dot">✓</div><div class="check-text"><span class="bdg">Messagerie</span> Consultation permanente pendant toute la session</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 1. FRANÇAIS — Vendredi 26 juin         -->
+<!-- ═══════════════════════════════════════ -->
+<div class="acc-item th-fr" data-section="fr">
+  <div class="acc-head" onclick="toggle(this)" role="button" aria-expanded="false">
+    <div class="dh-left">
+      <div class="day-icon">✍</div>
+      <div>
+        <div class="day-date">Vendredi 26 juin 2026</div>
+        <h2>Épreuve de français</h2>
+      </div>
+    </div>
+    <div class="acc-head-right">
+      <div class="dur-badges">
+        <span class="dur-badge">Sans TT : 3h00</span>
+        <span class="dur-badge">Avec TT : 4h00</span>
+      </div>
+      <svg class="acc-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M4.5 7l4.5 4.5L13.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="acc-body">
+    <div class="acc-inner">
+      <div class="acc-body-pad" style="padding-top:14px">
+        <div class="tl-section">
+          <div class="tl-legend">
+            <div class="leg"><div class="leg-dot" style="background:var(--prep)"></div>Préparation</div>
+            <div class="leg"><div class="leg-dot" style="background:var(--fr-t)"></div>Gram. + Compréh. + Dictée</div>
+            <div class="leg"><div class="leg-dot" style="background:var(--pause)"></div>Pause</div>
+            <div class="leg"><div class="leg-dot" style="background:var(--fr-t2)"></div>Rédaction</div>
+          </div>
+          <!-- Axe 8h30–13h30 = 300 min · 30 min = 10% -->
+          <div class="tl-wrap"><div class="tl-spacer"></div>
+            <div class="tl-axis">
+              <span class="t-minor" style="left:0%">8h30</span>
+              <span style="left:10%">9h</span>
+              <span class="t-minor" style="left:20%">9h30</span>
+              <span style="left:30%">10h</span>
+              <span style="left:40%">10h30</span>
+              <span style="left:50%">11h</span>
+              <span class="t-minor" style="left:60%">11h30</span>
+              <span style="left:70%">12h</span>
+              <span class="t-minor" style="left:80%">12h30</span>
+              <span style="left:90%">13h</span>
+              <span class="t-minor" style="left:100%">13h30</span>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-label">SANS TT</div>
+            <div class="tl-track">
+              <div class="tl-blk prep" style="left:0%;width:10%">Arrivée</div>
+              <div class="tl-blk t1" style="left:10%;width:30%">Gram. + Dict. (1h30)</div>
+              <div class="tl-blk pause" style="left:40%;width:5%">⏸</div>
+              <div class="tl-blk t2" style="left:45%;width:30%">Rédaction (1h30)</div>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-label">AVEC TT</div>
+            <div class="tl-track">
+              <div class="tl-blk prep" style="left:0%;width:10%">Arrivée</div>
+              <div class="tl-blk t1" style="left:10%;width:40%">Gram. + Dict. (2h00)</div>
+              <div class="tl-blk pause" style="left:50%;width:5%">⏸</div>
+              <div class="tl-blk t2" style="left:55%;width:40%">Rédaction (2h00)</div>
+            </div>
+          </div>
+        </div>
+        <div class="ag" style="grid-template-columns:repeat(3,1fr)">
+          <div class="ai"><div class="ai-time">≥ 8h30 — Avant</div><div class="ai-title">Préparation</div><ul>
+            <li>Briefer les surveillants</li>
+            <li>Vérifier pochons par série</li>
+            <li>Distribuer sujets <strong>à l'endroit</strong></li>
+            <li>2 sujets distincts · 2 copies par candidat</li>
+          </ul></div>
+          <div class="ai"><div class="ai-time">9h00 — Partie 1</div><div class="ai-title">Gram. + Compréh. + Dictée</div><ul>
+            <li>Rappeler : <strong>conserver le sujet Gram.</strong></li>
+            <li>Support pour la rédaction</li>
+            <li>Sous-partie 1 : 1h10 / 1h33 (TT)</li>
+            <li>Dictée : 20 min / 27 min (TT)</li>
+          </ul></div>
+          <div class="ai"><div class="ai-time">10h30 / 11h00</div><div class="ai-title">Ramassage copie 1 + pause</div><ul>
+            <li>10h30 : sans TT · 11h00 : avec TT</li>
+            <li>Pause 15 min (sortie à votre appréciation)</li>
+          </ul></div>
+          <div class="ai"><div class="ai-time">10h45 / 11h15</div><div class="ai-title">Rédaction</div><ul>
+            <li>10h45 : début sans TT (→ 12h15)</li>
+            <li>11h15 : début avec TT (→ 13h15)</li>
+            <li>Distribuer le <strong>sujet Rédaction</strong></li>
+          </ul></div>
+          <div class="ai"><div class="ai-time">12h15 / 13h15</div><div class="ai-title">Ramassage copie 2</div><ul>
+            <li>12h15 : sans TT · 13h15 : avec TT</li>
+            <li>Vérifier anonymat · étiquettes MH-665</li>
+          </ul></div>
+          <div class="ai"><div class="ai-time">Après l'épreuve</div><div class="ai-title">Copies + ordinateurs</div><ul>
+            <li>Anonymer · massicoter · trier</li>
+            <li>Candidats ordi : imprimer → supprimer</li>
+            <li>Acheminer vers centre de correction</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 2. HG-EMC — Lundi 29 juin matin       -->
+<!-- ═══════════════════════════════════════ -->
+<div class="acc-item th-hg" data-section="hg">
+  <div class="acc-head" onclick="toggle(this)" role="button" aria-expanded="false">
+    <div class="dh-left">
+      <div class="day-icon">🗺</div>
+      <div>
+        <div class="day-date">Lundi 29 juin — Matin</div>
+        <h2>Histoire-géographie-EMC</h2>
+      </div>
+    </div>
+    <div class="acc-head-right">
+      <div class="dur-badges">
+        <span class="dur-badge">Sans TT : 2h00</span>
+        <span class="dur-badge">Avec TT : 2h40</span>
+      </div>
+      <svg class="acc-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M4.5 7l4.5 4.5L13.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="acc-body">
+    <div class="acc-inner">
+      <div class="acc-body-pad" style="padding-top:14px">
+        <div class="tl-section">
+          <div class="tl-legend">
+            <div class="leg"><div class="leg-dot" style="background:var(--prep)"></div>Préparation</div>
+            <div class="leg"><div class="leg-dot" style="background:var(--hg-t)"></div>HG-EMC</div>
+          </div>
+          <!-- Axe 8h30–12h30 = 240 min · 30 min = 12.5% -->
+          <div class="tl-wrap"><div class="tl-spacer"></div>
+            <div class="tl-axis">
+              <span class="t-minor" style="left:0%">8h30</span>
+              <span style="left:12.5%">9h</span>
+              <span class="t-minor" style="left:25%">9h30</span>
+              <span style="left:37.5%">10h</span>
+              <span class="t-minor" style="left:50%">10h30</span>
+              <span style="left:62.5%">11h</span>
+              <span class="t-minor" style="left:75%">11h30</span>
+              <span style="left:87.5%">12h</span>
+              <span class="t-minor" style="left:100%">12h30</span>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-label">SANS TT</div>
+            <div class="tl-track">
+              <div class="tl-blk prep" style="left:0%;width:12.5%">Arrivée</div>
+              <div class="tl-blk t1" style="left:12.5%;width:50%">HG-EMC (2h00)</div>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-label">AVEC TT</div>
+            <div class="tl-track">
+              <div class="tl-blk prep" style="left:0%;width:12.5%">Arrivée</div>
+              <div class="tl-blk t1" style="left:12.5%;width:66.7%">HG-EMC (2h40)</div>
+            </div>
+          </div>
+        </div>
+        <div class="ag" style="grid-template-columns:repeat(3,1fr)">
+          <div class="ai"><div class="ai-time">≥ 8h30 — Avant</div><div class="ai-title">Préparation</div><ul>
+            <li>Pochons vert (gén.) / violet (pro.)</li>
+            <li>Distribuer sujets à l'endroit à 9h00</li>
+            <li>Candidats "dispense carto" : étiquettes distinctives</li>
+          </ul></div>
+          <div class="ai"><div class="ai-time">9h00 — Pendant</div><div class="ai-title">Surveillance</div><ul>
+            <li>Rappeler règles page de garde</li>
+            <li>Ramasser annexes même si vierges</li>
+            <li>Marquer "copie blanche" ou "absent"</li>
+            <li>MH628 : annoter "neutralisation exercice algo"</li>
+          </ul></div>
+          <div class="ai"><div class="ai-time">11h00 / 11h40 — Fin</div><div class="ai-title">Ramassage + copies</div><ul>
+            <li>11h00 : sans TT · 11h40 : avec TT</li>
+            <li>Préparer acheminement copies</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 3. SCIENCES — Lundi 29 juin après-midi -->
+<!-- ═══════════════════════════════════════ -->
+<div class="acc-item th-sci" data-section="sci">
+  <div class="acc-head" onclick="toggle(this)" role="button" aria-expanded="false">
+    <div class="dh-left">
+      <div class="day-icon">🔬</div>
+      <div>
+        <div class="day-date">Lundi 29 juin — Après-midi</div>
+        <h2>Sciences — SVT &amp; physique-chimie</h2>
+      </div>
+    </div>
+    <div class="acc-head-right">
+      <div class="dur-badges">
+        <span class="dur-badge">Sans TT : 1h00</span>
+        <span class="dur-badge">Avec TT : 1h20</span>
+      </div>
+      <svg class="acc-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M4.5 7l4.5 4.5L13.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="acc-body">
+    <div class="acc-inner">
+      <div class="acc-body-pad" style="padding-top:14px">
+        <div class="tl-section">
+          <div class="tl-legend">
+            <div class="leg"><div class="leg-dot" style="background:var(--prep)"></div>Préparation</div>
+            <div class="leg"><div class="leg-dot" style="background:var(--sci-t)"></div>Sciences SVT + physique-chimie</div>
+          </div>
+          <!-- Axe 13h00–15h30 = 150 min · 30 min = 20% -->
+          <div class="tl-wrap"><div class="tl-spacer"></div>
+            <div class="tl-axis">
+              <span style="left:0%">13h</span>
+              <span style="left:20%">13h30</span>
+              <span style="left:40%">14h</span>
+              <span style="left:60%">14h30</span>
+              <span style="left:80%">15h</span>
+              <span style="left:100%">15h30</span>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-label">SANS TT</div>
+            <div class="tl-track">
+              <div class="tl-blk prep" style="left:0%;width:20%">Arrivée</div>
+              <div class="tl-blk t1" style="left:20%;width:40%">Sciences (1h00)</div>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-label">AVEC TT</div>
+            <div class="tl-track">
+              <div class="tl-blk prep" style="left:0%;width:20%">Arrivée</div>
+              <div class="tl-blk t1" style="left:20%;width:53.3%">Sciences (1h20)</div>
+            </div>
+          </div>
+        </div>
+        <div class="ag" style="grid-template-columns:1fr 1fr">
+          <div class="ai"><div class="ai-time">≥ 13h00 — Avant</div><div class="ai-title">Préparation</div><ul>
+            <li>Convoquer surveillants à 13h00</li>
+            <li>Pochons verts ou violets selon série</li>
+            <li>Distribuer à l'endroit à 13h30</li>
+          </ul></div>
+          <div class="ai"><div class="ai-time">14h30 / 14h50 — Fin</div><div class="ai-title">Ramassage + copies</div><ul>
+            <li>14h30 : sans TT · 14h50 : avec TT</li>
+            <li>Préparer acheminement copies</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 4. MATHÉMATIQUES — Mardi 30 juin matin -->
+<!-- ═══════════════════════════════════════ -->
+<div class="acc-item th-math" data-section="math">
+  <div class="acc-head" onclick="toggle(this)" role="button" aria-expanded="false">
+    <div class="dh-left">
+      <div class="day-icon">📐</div>
+      <div>
+        <div class="day-date">Mardi 30 juin — Matin</div>
+        <h2>Mathématiques <span class="new-tag">Nouveauté 2026</span></h2>
+      </div>
+    </div>
+    <div class="acc-head-right">
+      <div class="dur-badges">
+        <span class="dur-badge">Sans TT : 2h00</span>
+        <span class="dur-badge">Avec TT : 2h41</span>
+      </div>
+      <svg class="acc-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M4.5 7l4.5 4.5L13.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="acc-body">
+    <div class="acc-inner">
+      <div class="acc-body-pad" style="padding-top:14px">
+        <div class="tl-section">
+          <div class="tl-legend">
+            <div class="leg"><div class="leg-dot" style="background:var(--prep)"></div>Préparation</div>
+            <div class="leg"><div class="leg-dot" style="background:var(--math-t)"></div>Automatismes (sans calc.)</div>
+            <div class="leg"><div class="leg-dot" style="background:var(--trans)"></div>Transition</div>
+            <div class="leg"><div class="leg-dot" style="background:var(--math-t2)"></div>Raisonnement (avec calc.)</div>
+          </div>
+          <!-- Axe 8h30–12h00 = 210 min · 30 min = 14.3% -->
+          <div class="tl-wrap"><div class="tl-spacer"></div>
+            <div class="tl-axis">
+              <span class="t-minor" style="left:0%">8h30</span>
+              <span style="left:14.3%">9h</span>
+              <span class="t-minor" style="left:28.6%">9h30</span>
+              <span style="left:42.9%">10h</span>
+              <span class="t-minor" style="left:57.1%">10h30</span>
+              <span style="left:71.4%">11h</span>
+              <span class="t-minor" style="left:85.7%">11h30</span>
+              <span style="left:100%">12h</span>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-label">SANS TT</div>
+            <div class="tl-track">
+              <div class="tl-blk prep" style="left:0%;width:14.3%">Arrivée</div>
+              <div class="tl-blk t1" style="left:14.3%;width:9.5%">Auto. (20')</div>
+              <div class="tl-blk trans" style="left:23.8%;width:1%"></div>
+              <div class="tl-blk t2" style="left:24.8%;width:46.6%">Raisonnement (1h40)</div>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-label">AVEC TT</div>
+            <div class="tl-track">
+              <div class="tl-blk prep" style="left:0%;width:14.3%">Arrivée</div>
+              <div class="tl-blk t1" style="left:14.3%;width:12.8%">Auto. (27')</div>
+              <div class="tl-blk trans" style="left:27.1%;width:1%"></div>
+              <div class="tl-blk t2" style="left:28.1%;width:62.8%">Raisonnement (2h14)</div>
+            </div>
+          </div>
+        </div>
+        <div class="ag" style="grid-template-columns:repeat(3,1fr)">
+          <div class="ai"><div class="ai-time">≥ 8h30 — Avant</div><div class="ai-title">Préparation</div><ul>
+            <li><strong>1 seul sujet</strong> (2 parties incluses)</li>
+            <li>2 copies par candidat</li>
+            <li>Pochons verts ou violets</li>
+          </ul></div>
+          <div class="ai"><div class="ai-time">9h00 — Partie 1</div><div class="ai-title">Automatismes ⛔ sans calc.</div><ul>
+            <li>Sans calculatrice (sauf aménagement)</li>
+            <li>20 min sans TT · 27 min avec TT</li>
+          </ul></div>
+          <div class="ai"><div class="ai-time">9h20 / 9h27 — Transition</div><div class="ai-title">Changement de copie</div><ul>
+            <li>Ramasser la <strong>copie partie 1</strong></li>
+            <li>Distribuer la <strong>copie partie 2</strong></li>
+            <li>Candidats sortent leur calculatrice</li>
+            <li><strong>Activer le mode examen</strong> sur instruction</li>
+            <li>Vérifier signal clignotant + conformité</li>
+          </ul></div>
+          <div class="ai"><div class="ai-time">≈ 9h25 — Partie 2</div><div class="ai-title">Raisonnement ✅ avec calc.</div><ul>
+            <li>Calculatrice autorisée pour tous</li>
+            <li>1h40 sans TT · 2h14 avec TT</li>
+          </ul></div>
+          <div class="ai"><div class="ai-time">11h00 / 11h41 — Fin</div><div class="ai-title">Ramassage partie 2</div><ul>
+            <li>11h00 : sans TT · 11h41 : avec TT</li>
+            <li>MH627/628 : annoter si exercice algo</li>
+          </ul></div>
+          <div class="ai urgent"><div class="ai-time">≤ 17h00 — DEADLINE</div><div class="ai-title">⚠ Toutes copies envoyées</div><ul>
+            <li>Anonymées + massicotées</li>
+            <li>Triées par commission</li>
+            <li><strong>Acheminées avant 17h00</strong></li>
+          </ul></div>
+        </div>
+        <div class="alert-box">
+          <span class="alert-icon">⚠</span>
+          <div class="alert-text"><strong>Mode examen :</strong> signal clignotant sur la tranche haute obligatoire. Non réversible sans connexion filaire. Calculatrice non programmable sans mémoire également autorisée. Le centre peut en prêter une si besoin.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- 5. LVE — Mardi 30 juin après-midi      -->
+<!-- ════════════════════════════════════════ -->
+<div class="acc-item th-lve" data-section="lve">
+  <div class="acc-head" onclick="toggle(this)" role="button" aria-expanded="false">
+    <div class="dh-left">
+      <div class="day-icon">🌍</div>
+      <div>
+        <div class="day-date">Mardi 30 juin — Après-midi</div>
+        <h2>Langue vivante étrangère</h2>
+        <span class="day-subtitle">Candidats individuels uniquement</span>
+      </div>
+    </div>
+    <div class="acc-head-right">
+      <div class="dur-badges">
+        <span class="dur-badge">Durée : 1h30</span>
+      </div>
+      <svg class="acc-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M4.5 7l4.5 4.5L13.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="acc-body">
+    <div class="acc-inner">
+      <div class="acc-body-pad" style="padding-top:14px">
+        <div class="tl-section">
+          <div class="tl-legend">
+            <div class="leg"><div class="leg-dot" style="background:var(--prep)"></div>Préparation</div>
+            <div class="leg"><div class="leg-dot" style="background:var(--lve-t)"></div>LVE</div>
+          </div>
+          <!-- Axe 13h30–16h00 = 150 min · 30 min = 20% -->
+          <div class="tl-wrap"><div class="tl-spacer"></div>
+            <div class="tl-axis">
+              <span style="left:0%">13h30</span>
+              <span style="left:20%">14h</span>
+              <span class="t-minor" style="left:40%">14h30</span>
+              <span style="left:60%">15h</span>
+              <span class="t-minor" style="left:80%">15h30</span>
+              <span style="left:100%">16h</span>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-label">LVE</div>
+            <div class="tl-track">
+              <div class="tl-blk prep" style="left:0%;width:20%">Arrivée</div>
+              <div class="tl-blk t1" style="left:20%;width:60%">LVE — 1h30</div>
+            </div>
+          </div>
+        </div>
+        <div class="ag" style="grid-template-columns:1fr 1fr">
+          <div class="ai"><div class="ai-time">≥ 13h30 — Avant</div><div class="ai-title">Préparation</div><ul>
+            <li>Pochons <strong>jaunes</strong> (candidats individuels)</li>
+            <li>7 étiquettes d'anonymat par candidat</li>
+            <li>Distribuer à l'endroit à 14h00</li>
+          </ul></div>
+          <div class="ai"><div class="ai-time">15h30 · ≤ 17h00</div><div class="ai-title">Fin + deadline copies</div><ul>
+            <li>15h30 : ramassage copies LVE</li>
+            <li>Acheminer vers centre correction</li>
+            <li><strong>Toutes copies ≤ 17h00 impérativement</strong></li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- 6. APRÈS LES ÉPREUVES — Jalons         -->
+<!-- ════════════════════════════════════════ -->
+<div class="acc-item th-post" data-section="post">
+  <div class="acc-head" onclick="toggle(this)" role="button" aria-expanded="false">
+    <div class="dh-left">
+      <div class="day-icon">📅</div>
+      <div>
+        <div class="day-date">2 juillet → 10 juillet</div>
+        <h2>Après les épreuves — jalons</h2>
+      </div>
+    </div>
+    <div class="acc-head-right">
+      <svg class="acc-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M4.5 7l4.5 4.5L13.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="acc-body">
+    <div class="acc-inner">
+      <div class="acc-body-pad" style="padding-top:14px">
+        <div class="milestones">
+          <div class="milestone urgent">
+            <div class="m-dot">!</div>
+            <div class="m-body">
+              <div class="m-when">Mardi 30 juin — 17h00</div>
+              <div class="m-title">Acheminement de toutes les copies <span class="d-pill">délai impératif</span></div>
+              <div class="m-desc">Copies anonymées, massicotées, triées par commission, remises aux centres de correction.</div>
+            </div>
+          </div>
+          <div class="milestone">
+            <div class="m-dot">→</div>
+            <div class="m-body">
+              <div class="m-when">Mercredi 2 juillet — 8h00</div>
+              <div class="m-title">Ouverture de la période de correction</div>
+              <div class="m-desc">Corrigés et barèmes transmis par le DEC en fin de chaque journée d'épreuve. Bordereaux de notation dans Cyclades (onglet spécifique pour le français). Correctifs éventuels sur la plateforme DDS.</div>
+            </div>
+          </div>
+          <div class="milestone urgent">
+            <div class="m-dot">!</div>
+            <div class="m-body">
+              <div class="m-when">Vendredi 3 juillet — 18h00</div>
+              <div class="m-title">Fin correction + saisie des notes <span class="d-pill">délai de rigueur</span></div>
+              <div class="m-desc">Toutes corrections et saisies dans Cyclades finalisées. Si terminé dès le jeudi, les enseignants reprennent leurs obligations de service.</div>
+            </div>
+          </div>
+          <div class="milestone">
+            <div class="m-dot">✓</div>
+            <div class="m-body">
+              <div class="m-when">Vendredi 10 juillet</div>
+              <div class="m-title">Certification services faits — Imag'in <span class="d-pill">délai impératif</span></div>
+              <div class="m-desc">Certifier les services des enseignants et coordonnateurs via Imag'in. Connexion : portail Eduline (ac-lille.fr), identifiants messagerie personnelle académique.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ -->
+<!-- CONTACTS — toujours visible            -->
+<!-- ════════════════════════════════════════ -->
+<div class="contacts-section">
+  <h2>Contacts d'urgence DEC — pendant les épreuves</h2>
+  <div class="contacts-grid">
+    <div class="cc">
+      <div class="cc-lbl">Pôle sujets DNB</div>
+      <div class="cc-num">03.28.37.15.71</div>
+      <div class="cc-desc">Erreur ou anomalie dans un sujet</div>
+    </div>
+    <div class="cc">
+      <div class="cc-lbl">Bureau DNB — organisation</div>
+      <div class="cc-num">03.28.37.15.83</div>
+      <div class="cc-desc">ce.dec23@ac-lille.fr</div>
+    </div>
+    <div class="cc">
+      <div class="cc-lbl">Cellule incidents — Direction DEC</div>
+      <div class="cc-num">03.28.37.15.11</div>
+      <div class="cc-desc">Vanessa Thirion · incidents graves</div>
+    </div>
+  </div>
+  <div style="margin-top:14px;font-size:11px;color:rgba(255,255,255,.42);line-height:1.7">
+    Rectificatifs exclusivement via messagerie académique + SMS (Gestcom). Pas de correction de la propre initiative du surveillant.
+    Erreur de distribution → fiche incident (annexe 6) → DEC → cellule alerte nationale. Candidats ne quittent pas la salle jusqu'à décision DGESCO.
+  </div>
+</div>
+
+<div class="footnote">
+  DNB 2026 · Académie de Lille · Note du 16/06/2026 · Annexes modifiées le 18/06/2026
+</div>
+
+</div><!-- .wrap -->
+
+<script>
+/* ── Accordéon ── */
+function toggle(head) {
+  const body = head.nextElementSibling;
+  const willOpen = !body.classList.contains('open');
+  body.classList.toggle('open', willOpen);
+  head.classList.toggle('open', willOpen);
+  head.setAttribute('aria-expanded', willOpen);
+  updateCount();
+}
+
+function setAll(open) {
+  document.querySelectorAll('.acc-body').forEach(b => b.classList.toggle('open', open));
+  document.querySelectorAll('.acc-head').forEach(h => {
+    h.classList.toggle('open', open);
+    h.setAttribute('aria-expanded', open);
+  });
+  updateCount();
+}
+
+function updateCount() {
+  const n = document.querySelectorAll('.acc-body.open').length;
+  const el = document.getElementById('open-count');
+  if (el) el.textContent = n;
+  const label = document.querySelector('.ctrl-meta');
+  if (label) {
+    const total = document.querySelectorAll('.acc-body').length;
+    label.innerHTML = '<strong>' + n + ' / ' + total + '</strong> section' + (n > 1 ? 's' : '') + ' ouverte' + (n > 1 ? 's' : '');
+  }
+}
+
+/* ── Ouverture intelligente selon la date ── */
+(function () {
+  const now = new Date();
+  const m = now.getMonth() + 1;
+  const d = now.getDate();
+  const h = now.getHours();
+
+  // Sections dans l'ordre du DOM : 0=pré, 1=fr, 2=hg, 3=sci, 4=math, 5=lve, 6=post
+  let toOpen = [0]; // Avant les épreuves par défaut
+
+  if (m === 6) {
+    if (d >= 22 && d <= 25) toOpen = [0]; // livraison sujets
+    if (d === 26) toOpen = [1];            // Français
+    if (d === 29 && h < 13) toOpen = [2]; // HG-EMC matin
+    if (d === 29 && h >= 13) toOpen = [3];// Sciences après-midi
+    if (d === 30 && h < 13) toOpen = [4]; // Maths matin
+    if (d === 30 && h >= 13) toOpen = [5];// LVE après-midi
+  }
+  if (m === 7 && d <= 10) toOpen = [6];   // Après les épreuves
+
+  const bodies = document.querySelectorAll('.acc-body');
+  const heads  = document.querySelectorAll('.acc-head');
+
+  // Fermer tout d'abord
+  bodies.forEach(b => b.classList.remove('open'));
+  heads.forEach(h => { h.classList.remove('open'); h.setAttribute('aria-expanded', 'false'); });
+
+  // Ouvrir les sections pertinentes
+  toOpen.forEach(i => {
+    if (bodies[i]) {
+      bodies[i].classList.add('open');
+      heads[i].classList.add('open');
+      heads[i].setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  updateCount();
+})();
+</script>
+</body>
+</html>
